@@ -142,7 +142,138 @@ input:focus{border-color:var(--cyan);box-shadow:0 0 12px rgba(0,202,255,.13)}
 </head>
 <body>
 <div class="app">
-<header>
+
+<div id="jarvis-cerrado" style="
+  max-width:420px;
+  margin:20px auto;
+  padding:24px 18px;
+  text-align:center;
+  background:linear-gradient(145deg,#06152f,#103b70,#050b19);
+  border:2px solid #d9ad45;
+  border-radius:22px;
+  color:white;
+  font-family:Arial,sans-serif;
+  box-shadow:0 0 22px #087cff;
+">
+
+  <div style="font-size:30px;font-weight:bold;color:#ffd66b;">
+    🔒 CERRADO
+  </div>
+
+  <div style="color:#55caff;letter-spacing:3px;margin:10px;">
+    INTEGRACIÓN DE LA IA
+  </div>
+
+  <!-- COMUNICADO Y CONTADOR JUNTOS -->
+  <div style="
+    margin:18px 0;
+    padding:18px 12px;
+    background:rgba(2,12,30,.8);
+    border:1px solid #d9ad45;
+    border-radius:16px;
+  ">
+
+    <div style="color:#ffd66b;font-size:17px;
+                font-weight:bold;margin-bottom:10px;">
+      COMUNICADO OFICIAL
+    </div>
+
+    <p style="font-size:14px;line-height:1.7;margin:0;">
+      Tuvimos que cerrar para preparar una IA
+      indicada para continuar con JARVIS.
+    </p>
+
+    <p style="color:#55caff;font-size:14px;
+              font-weight:bold;line-height:1.6;">
+      Les ofrecemos nuestras más cordiales disculpas.
+    </p>
+
+    <div style="height:1px;background:#d9ad45;margin:16px 0;"></div>
+
+    <div style="color:#ffd66b;font-weight:bold;margin-bottom:12px;">
+      REGRESAMOS EL 16 DE ENERO
+    </div>
+
+    <div id="jarvis-contador" style="
+      display:flex;justify-content:center;
+      gap:7px;flex-wrap:wrap;">
+      <div><b id="dias">00</b><small>DÍAS</small></div>
+      <div><b id="horas">00</b><small>HORAS</small></div>
+      <div><b id="minutos">00</b><small>MIN</small></div>
+      <div><b id="segundos">00</b><small>SEG</small></div>
+    </div>
+  </div>
+
+  <div style="color:#55caff;font-weight:bold;">
+    SÍGUEME EN TIKTOK
+  </div>
+
+  <a href="https://www.tiktok.com/@cristobal_sixseven"
+     target="_blank"
+     style="display:inline-block;margin-top:8px;
+     color:#ffd66b;font-size:19px;font-weight:bold;
+     text-decoration:none;">
+    @cristobal_sixseven
+  </a>
+
+  <div style="margin-top:20px;color:#ffd66b;font-weight:bold;">
+    BY CHATGPT &amp; CRISTÓBAL
+  </div>
+
+  <div style="font-size:11px;letter-spacing:3px;
+              color:#55caff;margin-top:5px;">
+    JARVIS MOBILE
+  </div>
+</div>
+
+<style>
+#jarvis-contador div {
+  background:linear-gradient(145deg,#103c70,#071a35);
+  border:1px solid #d9ad45;
+  border-radius:10px;
+  padding:10px;
+  min-width:55px;
+  box-shadow:0 0 10px #087cff;
+}
+#jarvis-contador b {
+  display:block;
+  font-size:23px;
+  color:#ffd66b;
+}
+#jarvis-contador small {
+  font-size:9px;
+  color:#55caff;
+}
+</style>
+
+<script>
+(function(){
+  const objetivo = new Date(2027,0,16,0,0,0).getTime();
+
+  function actualizar(){
+    let d = objetivo - Date.now();
+
+    if(d <= 0){
+      document.getElementById("jarvis-contador").innerHTML =
+        "<b style='color:#ffd66b'>¡JARVIS ESTÁ DE REGRESO!</b>";
+      return;
+    }
+
+    document.getElementById("dias").textContent =
+      String(Math.floor(d/86400000)).padStart(2,"0");
+    document.getElementById("horas").textContent =
+      String(Math.floor(d%86400000/3600000)).padStart(2,"0");
+    document.getElementById("minutos").textContent =
+      String(Math.floor(d%3600000/60000)).padStart(2,"0");
+    document.getElementById("segundos").textContent =
+      String(Math.floor(d%60000/1000)).padStart(2,"0");
+  }
+
+  actualizar();
+  setInterval(actualizar,1000);
+})();
+</script>
+
   <div class="header-top">
     <span><span class="live-dot"></span>CORE ONLINE</span>
     <span>MARK VII <span class="red">◆</span></span>
